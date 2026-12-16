@@ -10,7 +10,8 @@ environment: ""
 
 image:
   # 태그(:xxx) 없이 이름만. App 저장소 promote job 의 env.IMAGE 와 같아야 한다
-  repository: ghcr.io/cstpeace0191/todo-lab
+  repository: ghcr.io/mo9ul/todo-gemini-agent-workflow   # GitHub Registry (getting-started-todo-app-gemini-agent 이미지)
+  # GCP Artifact Registry 를 쓸 때: asia-northeast3-docker.pkg.dev/project-080501ac-14ac-4786-9d2/hongseongjun-repo/todo-gemini-agent-workflow
   # 반드시 커밋 SHA. envs/<env>/values.yaml 에서 덮어쓴다 (비어 있으면 렌더링 실패)
   tag: ""
   pullPolicy: IfNotPresent
@@ -35,6 +36,7 @@ containerPort: 3000
 env:
   SQLITE_DB_LOCATION: /data/todo.db     # POSTGRES_HOST 가 없으면 SQLite 사용
   AI_CLASSIFY_ENABLED: "false"          # ANTHROPIC_API_KEY Secret 을 연결하기 전까지 Claude 분류 끔
+  HOME: /tmp                            # readOnlyRootFilesystem 이라 홈 디렉터리를 쓰기 가능한 /tmp 로
 
 probe:
   path: /api/greeting
