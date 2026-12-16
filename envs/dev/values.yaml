@@ -1,7 +1,6 @@
 # todo-dev — 차트 기본값(charts/todo-app/values.yaml)과의 차이만 적는다
 environment: dev
-
 image:
-  tag: "main" # 승격 PR 이 커밋 SHA 로 교체 (이 한 줄만 바뀜)
+  tag: "fc4330ab76329ced630fd1e8496062cceb1ab46f" # 승격 PR 이 커밋 SHA 로 교체 (이 한 줄만 바뀜)
 service:
-  type: LoadBalancer           # dev 도 외부 IP (HTTP 80) 로 확인
+  type: LoadBalancer # dev 도 외부 IP (HTTP 80) 로 확인
